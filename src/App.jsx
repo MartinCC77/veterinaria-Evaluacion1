@@ -5,6 +5,7 @@ import { CategoriasProvider } from './context/CategoriasContext'
 import { ServiciosProvider } from './context/ServiciosContext'
 import { CitasProvider } from './context/CitasContext'
 import { MascotasProvider } from './context/MascotasContext'
+import { ClinicoProvider } from './context/ClinicoContext'
 import RutaProtegida from './components/templates/RutaProtegida'
 import Inicio from './pages/Inicio'
 import Servicios from './pages/Servicios'
@@ -21,6 +22,10 @@ import CitaConfirmada from './pages/CitaConfirmada'
 import MisCitas from './pages/MisCitas'
 import MisMascotas from './pages/MisMascotas'
 import Comprobante from './pages/Comprobante'
+import HistorialMascota from './pages/HistorialMascota'
+import AdminPacientes from './pages/AdminPacientes'
+import AdminPaciente from './pages/AdminPaciente'
+import AdminAvisos from './pages/AdminAvisos'
 import Login from './pages/Login'
 import Registro from './pages/Registro'
 import AdminDashboard from './pages/AdminDashboard'
@@ -57,6 +62,7 @@ export default function App() {
             <ServiciosProvider>
               <MascotasProvider>
               <CitasProvider>
+              <ClinicoProvider>
                 <Routes>
                   {/* Rutas públicas */}
                   <Route path="/" element={<Inicio />} />
@@ -77,6 +83,7 @@ export default function App() {
                   <Route path="/cita-confirmada/:id" element={protegida(<CitaConfirmada />)} />
                   <Route path="/mis-citas" element={protegida(<MisCitas />)} />
                   <Route path="/mis-mascotas" element={protegida(<MisMascotas />, ['dueno'])} />
+                  <Route path="/mis-mascotas/:id/historial" element={protegida(<HistorialMascota />, ['dueno'])} />
                   <Route path="/comprobante/:id" element={protegida(<Comprobante />)} />
                   <Route path="/perfil" element={protegida(<Perfil />)} />
 
@@ -84,6 +91,9 @@ export default function App() {
                   <Route path="/admin" element={protegida(<AdminDashboard />, PERSONAL)} />
                   <Route path="/admin/citas" element={protegida(<AdminCitas />, GESTION_CITAS)} />
                   <Route path="/admin/citas/:id" element={protegida(<AdminCita />, GESTION_CITAS)} />
+                  <Route path="/admin/pacientes" element={protegida(<AdminPacientes />, PERSONAL)} />
+                  <Route path="/admin/pacientes/:id" element={protegida(<AdminPaciente />, PERSONAL)} />
+                  <Route path="/admin/avisos" element={protegida(<AdminAvisos />, PERSONAL)} />
                   <Route path="/admin/criticos" element={protegida(<AdminCriticos />, GESTION_CITAS)} />
                   <Route path="/admin/reportes" element={protegida(<AdminReportes />, PERSONAL)} />
                   <Route path="/admin/perfil" element={protegida(<AdminPerfil />, PERSONAL)} />
@@ -101,6 +111,7 @@ export default function App() {
                   {/* "*" coincide con cualquier dirección que no calce con las demás */}
                   <Route path="*" element={<NoEncontrada />} />
                 </Routes>
+              </ClinicoProvider>
               </CitasProvider>
               </MascotasProvider>
             </ServiciosProvider>

@@ -63,4 +63,39 @@ describe('FormularioMascota', () => {
 
     expect(onCancelar).toHaveBeenCalledTimes(1)
   })
+  describe('cuando el personal crea la ficha de un cliente', () => {
+    const duenos = [
+      { id: 4, nombre: 'Juan Pérez', correo: 'juan@correo.cl' },
+      { id: 8, nombre: 'Ana Soto', correo: 'ana@correo.cl' },
+    ]
+
+    it('exige elegir el dueño', async () => {
+      const onEnviar = vi.fn()
+      render(<FormularioMascota duenos={duenos} onEnviar={onEnviar} />)
+
+      await userEvent.type(screen.getByLabelText('Nombre'), 'Rocky')
+      await userEvent.selectOptions(screen.getByLabelText('Especie'), 'perro')
+      await userEvent.click(screen.getByRole('button', { name: /registrar mascota/i }))
+
+      expect(screen.getByText('Selecciona el dueño.')).toBeInTheDocument()
+      expect(onEnviar).not.toHaveBeenCalled()
+    })
+
+    it('envía el dueño elegido junto con los datos de la mascota', async () => {
+      const onEnviar = vi.fn()
+      render(<FormularioMascota duenos={duenos} onEnviar={onEnviar} />)
+
+      await userEvent.selectOptions(screen.getByLabelText('Dueño'), '8')
+      await userEvent.type(screen.getByLabelText('Nombre'), 'Rocky')
+      await userEvent.selectOptions(screen.getByLabelText('Especie'), 'perro')
+      await userEvent.click(screen.getByRole('button', { name: /registrar mascota/i }))
+
+      expect(onEnviar.mock.calls[0][0]).toMatchObject({ duenoId: '8', nombre: 'Rocky', especie: 'perro' })
+    })
+
+    it('al editar una ficha no permite cambiar el dueño', () => {
+      render(<FormularioMascota mascota={{ id: 1, nombre: 'Rocky', especie: 'perro' }} duenos={duenos} onEnviar={() => {}} />)
+      expect(screen.queryByLabelText('Dueño')).not.toBeInTheDocument()
+    })
+  })
 })

@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { esPersonal, esAdministrador, gestionaCitas, esClinico, etiquetaRol } from './permisos'
+import { esPersonal, esAdministrador, gestionaCitas, gestionaFichas, esClinico, etiquetaRol } from './permisos'
 
 describe('esPersonal', () => {
   it('es verdadero para el administrador, la recepcionista y el veterinario', () => {
@@ -30,6 +30,16 @@ describe('gestionaCitas', () => {
     expect(gestionaCitas({ rol: 'recepcionista' })).toBe(true)
     expect(gestionaCitas({ rol: 'veterinario' })).toBe(false)
     expect(gestionaCitas({ rol: 'dueno' })).toBe(false)
+  })
+})
+
+describe('gestionaFichas', () => {
+  it('lo hacen el administrador y la recepción, no el veterinario ni el dueño', () => {
+    expect(gestionaFichas({ rol: 'administrador' })).toBe(true)
+    expect(gestionaFichas({ rol: 'recepcionista' })).toBe(true)
+    expect(gestionaFichas({ rol: 'veterinario' })).toBe(false)
+    expect(gestionaFichas({ rol: 'dueno' })).toBe(false)
+    expect(gestionaFichas(null)).toBe(false)
   })
 })
 
