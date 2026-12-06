@@ -100,3 +100,13 @@ export function validarPrecioOferta(precioOferta, precio) {
   }
   return ''
 }
+// El teléfono es opcional: vacío es válido; si se escribe, debe tener entre 8 y 20 caracteres válidos
+export function validarTelefono(valor) {
+  const texto = valor.trim()
+  if (texto === '') {
+    return ''
+  }
+  return /^[0-9+() -]{8,20}$/.test(texto)
+    ? ''
+    : 'El teléfono debe tener entre 8 y 20 caracteres (números, +, espacios, paréntesis o guiones).'
+}

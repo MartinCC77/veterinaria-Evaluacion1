@@ -20,7 +20,7 @@ describe('FormularioPerfil', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /guardar cambios/i }))
 
-    expect(onEnviar).toHaveBeenCalledWith({ nombre: 'Administrador San Marcos' })
+    expect(onEnviar).toHaveBeenCalledWith({ nombre: 'Administrador San Marcos', telefono: '' })
   })
 
   it('entrega también la clave cuando se escribe una válida', async () => {
@@ -30,7 +30,7 @@ describe('FormularioPerfil', () => {
     await userEvent.type(screen.getByLabelText(/nueva clave/i), 'nueva123')
     await userEvent.click(screen.getByRole('button', { name: /guardar cambios/i }))
 
-    expect(onEnviar).toHaveBeenCalledWith({ nombre: 'Administrador San Marcos', clave: 'nueva123' })
+    expect(onEnviar).toHaveBeenCalledWith({ nombre: 'Administrador San Marcos', telefono: '', clave: 'nueva123' })
   })
 
   it('rechaza una clave nueva demasiado corta', async () => {

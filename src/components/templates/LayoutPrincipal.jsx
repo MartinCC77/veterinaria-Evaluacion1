@@ -14,14 +14,18 @@ const ENLACES = [
   { ruta: '/contacto', texto: 'Contacto' },
   { ruta: '/solicitar-cita', texto: 'Solicitar cita' },
   { ruta: '/mis-citas', texto: 'Mis citas' },
+  { ruta: '/perfil', texto: 'Mi perfil' },
 ]
+
+// Estos enlaces solo se muestran con la sesión iniciada
+const SOLO_CON_SESION = ['/mis-citas', '/perfil']
 
 export default function LayoutPrincipal({ children }) {
   const navigate = useNavigate()
   const ubicacion = useLocation()
   const { usuario, cerrarSesion } = useAuth()
 
-  const visibles = usuario ? ENLACES : ENLACES.filter((e) => e.ruta !== '/mis-citas')
+  const visibles = usuario ? ENLACES : ENLACES.filter((e) => !SOLO_CON_SESION.includes(e.ruta))
   const enlaces = esPersonal(usuario) ? [...visibles, { ruta: '/admin', texto: 'Panel' }] : visibles
 
   function salir() {

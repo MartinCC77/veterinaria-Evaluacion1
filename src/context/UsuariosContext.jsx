@@ -64,8 +64,18 @@ export function UsuariosProvider({ children }) {
     }
   }
 
+  async function cambiarEstado(id, activo) {
+    try {
+      await usuarioService.cambiarEstadoUsuario(id, activo)
+      await recargar()
+      return { ok: true }
+    } catch (error) {
+      return { ok: false, error: obtenerMensajeError(error) }
+    }
+  }
+
   return (
-    <UsuariosContext.Provider value={{ usuarios, cargando, recargar, crear, actualizar, eliminar }}>
+    <UsuariosContext.Provider value={{ usuarios, cargando, recargar, crear, actualizar, eliminar, cambiarEstado }}>
       {children}
     </UsuariosContext.Provider>
   )

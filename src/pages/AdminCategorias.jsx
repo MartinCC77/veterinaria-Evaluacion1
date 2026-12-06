@@ -10,23 +10,24 @@ import { resumirCategorias } from '../utils/filtros'
 
 export default function AdminCategorias() {
   const { categorias, crear, renombrar } = useCategorias()
-  const { servicios, actualizar } = useServicios()
+  const { servicios, recargar } = useServicios()
   const [errorNueva, setErrorNueva] = useState('')
   const [version, setVersion] = useState(0)
   useTituloPagina('Categorías (admin)')
 
-  function agregar(nombre) {
-    const resultado = crear(nombre)
+  async function agregar(nombre) {
+    const resultado = await crear(nombre)
     setErrorNueva(resultado.ok ? '' : resultado.error)
     if (resultado.ok) {
       setVersion(version + 1)
     }
   }
 
-  function cambiarNombre(nombreActual, nombreNuevo) {
-    const resultado = renombrar(nombreActual, nombreNuevo)
+  // El servidor actualiza los servicios de la categoría; aquí solo se vuelve a leer el catálogo
+  async function cambiarNombre(nombreActual, nombreNuevo) {
+    const resultado = await renombrar(nombreActual, nombreNuevo)
     if (resultado.ok) {
-      servicios.filter((s) => s.categoria === nombreActual).forEach((s) => actualizar(s.id, { categoria: nombreNuevo }))
+      await recargar()
     }
     return resultado
   }

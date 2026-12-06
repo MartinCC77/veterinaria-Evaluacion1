@@ -23,6 +23,10 @@ export function usuarioRequestDto(formulario) {
     correo: formulario.correo.trim().toLowerCase(),
     rol: formulario.rol,
   }
+  // El teléfono es opcional; vacío significa "sin teléfono"
+  if (formulario.telefono !== undefined) {
+    dto.telefono = formulario.telefono.trim()
+  }
   if (formulario.clave) {
     dto.contrasena = formulario.clave
   }

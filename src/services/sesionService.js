@@ -17,6 +17,15 @@ export function tokenVigente(token) {
   return datos !== null && typeof datos.exp === 'number' && datos.exp * 1000 > Date.now()
 }
 
+// Segundos que le quedan al token antes de vencer (0 si ya venció o no es válido)
+export function segundosRestantes(token) {
+  const datos = decodificar(token)
+  if (datos === null || typeof datos.exp !== 'number') {
+    return 0
+  }
+  return Math.max(0, Math.floor(datos.exp - Date.now() / 1000))
+}
+
 export function guardarSesion(sesion) {
   sessionStorage.setItem(CLAVE, JSON.stringify(sesion))
 }

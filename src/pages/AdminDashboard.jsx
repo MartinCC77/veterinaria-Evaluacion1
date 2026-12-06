@@ -47,15 +47,18 @@ export default function AdminDashboard() {
             textoBoton="Gestionar servicios"
           />
         </div>
-        <div className="col">
-          <TarjetaResumen
-            titulo="Usuarios registrados"
-            valor={usuarios.length}
-            detalle="Administradores, recepción y dueños"
-            onVer={esAdministrador(usuario) ? () => navigate('/admin/usuarios') : undefined}
-            textoBoton="Gestionar usuarios"
-          />
-        </div>
+        {/* Solo el administrador puede ver la lista de usuarios */}
+        {esAdministrador(usuario) && (
+          <div className="col">
+            <TarjetaResumen
+              titulo="Usuarios registrados"
+              valor={usuarios.length}
+              detalle="Administradores, recepción, veterinarios y dueños"
+              onVer={() => navigate('/admin/usuarios')}
+              textoBoton="Gestionar usuarios"
+            />
+          </div>
+        )}
       </div>
     </PlantillaAdmin>
   )

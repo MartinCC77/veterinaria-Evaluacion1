@@ -9,7 +9,7 @@ import { useTituloPagina } from '../hooks/useTituloPagina'
 
 export default function AdminUsuarios() {
   const navigate = useNavigate()
-  const { usuarios, cargando, recargar, eliminar } = useUsuarios()
+  const { usuarios, cargando, recargar, eliminar, cambiarEstado } = useUsuarios()
   const { usuario } = useAuth()
   const [error, setError] = useState('')
   useTituloPagina('Usuarios (admin)')
@@ -21,6 +21,15 @@ export default function AdminUsuarios() {
   async function borrar(u) {
     setError('')
     const resultado = await eliminar(u.id)
+    if (!resultado.ok) {
+      setError(resultado.error)
+    }
+  }
+
+  // Activa una cuenta desactivada o desactiva una activa
+  async function alternar(u) {
+    setError('')
+    const resultado = await cambiarEstado(u.id, u.activo === false)
     if (!resultado.ok) {
       setError(resultado.error)
     }
@@ -46,6 +55,7 @@ export default function AdminUsuarios() {
           onEditar={(u) => navigate(`/admin/usuarios/${u.id}/editar`)}
           onHistorial={(u) => navigate(`/admin/usuarios/${u.id}/historial`)}
           onEliminar={borrar}
+          onCambiarEstado={alternar}
         />
       )}
     </PlantillaAdmin>

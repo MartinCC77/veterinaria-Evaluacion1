@@ -1,10 +1,11 @@
 import { describe, it, expect } from 'vitest'
-import { esPersonal, esAdministrador, etiquetaRol } from './permisos'
+import { esPersonal, esAdministrador, gestionaCitas, esClinico, etiquetaRol } from './permisos'
 
 describe('esPersonal', () => {
-  it('es verdadero para el administrador y la recepcionista', () => {
+  it('es verdadero para el administrador, la recepcionista y el veterinario', () => {
     expect(esPersonal({ rol: 'administrador' })).toBe(true)
     expect(esPersonal({ rol: 'recepcionista' })).toBe(true)
+    expect(esPersonal({ rol: 'veterinario' })).toBe(true)
   })
 
   it('es falso para un dueño de mascota', () => {
@@ -23,9 +24,28 @@ describe('esAdministrador', () => {
   })
 })
 
+describe('gestionaCitas', () => {
+  it('lo hacen el administrador y la recepcionista, no el veterinario ni el dueño', () => {
+    expect(gestionaCitas({ rol: 'administrador' })).toBe(true)
+    expect(gestionaCitas({ rol: 'recepcionista' })).toBe(true)
+    expect(gestionaCitas({ rol: 'veterinario' })).toBe(false)
+    expect(gestionaCitas({ rol: 'dueno' })).toBe(false)
+  })
+})
+
+describe('esClinico', () => {
+  it('lo son el veterinario y el administrador, no la recepcionista', () => {
+    expect(esClinico({ rol: 'veterinario' })).toBe(true)
+    expect(esClinico({ rol: 'administrador' })).toBe(true)
+    expect(esClinico({ rol: 'recepcionista' })).toBe(false)
+    expect(esClinico(null)).toBe(false)
+  })
+})
+
 describe('etiquetaRol', () => {
   it('devuelve el nombre legible de cada rol', () => {
     expect(etiquetaRol('administrador')).toBe('Administrador')
+    expect(etiquetaRol('veterinario')).toBe('Veterinario')
     expect(etiquetaRol('dueno')).toBe('Dueño de mascota')
   })
 

@@ -1,11 +1,12 @@
 import { useState } from 'react'
 import CampoFormulario from '../molecules/CampoFormulario'
 import Boton from '../atoms/Boton'
-import { validarNombreDueno, validarCorreo, validarClave, validarSeleccion } from '../../utils/validaciones'
+import { validarNombreDueno, validarCorreo, validarClave, validarSeleccion, validarTelefono } from '../../utils/validaciones'
 
 const ROLES = [
   { valor: 'administrador', etiqueta: 'Administrador' },
   { valor: 'recepcionista', etiqueta: 'Recepcionista' },
+  { valor: 'veterinario', etiqueta: 'Veterinario' },
   { valor: 'dueno', etiqueta: 'Dueño de mascota' },
 ]
 
@@ -14,6 +15,7 @@ export default function FormularioUsuario({ usuario = null, onEnviar, errorGener
   const [valores, setValores] = useState({
     nombre: usuario?.nombre ?? '',
     correo: usuario?.correo ?? '',
+    telefono: usuario?.telefono ?? '',
     clave: '',
     rol: usuario?.rol ?? '',
   })
@@ -26,6 +28,7 @@ export default function FormularioUsuario({ usuario = null, onEnviar, errorGener
     const nuevosErrores = {
       nombre: validarNombreDueno(valores.nombre),
       correo: validarCorreo(valores.correo),
+      telefono: validarTelefono(valores.telefono),
       clave: editando && valores.clave === '' ? '' : validarClave(valores.clave),
       rol: validarSeleccion(valores.rol, 'un rol'),
     }
@@ -35,7 +38,12 @@ export default function FormularioUsuario({ usuario = null, onEnviar, errorGener
       return
     }
 
-    const datos = { nombre: valores.nombre.trim(), correo: valores.correo.trim(), rol: valores.rol }
+    const datos = {
+      nombre: valores.nombre.trim(),
+      correo: valores.correo.trim(),
+      telefono: valores.telefono.trim(),
+      rol: valores.rol,
+    }
     if (valores.clave !== '') {
       datos.clave = valores.clave
     }
@@ -51,6 +59,7 @@ export default function FormularioUsuario({ usuario = null, onEnviar, errorGener
       )}
       <CampoFormulario id="usr-nombre" etiqueta="Nombre completo" valor={valores.nombre} onCambio={cambiar('nombre')} error={errores.nombre} />
       <CampoFormulario id="usr-correo" etiqueta="Correo electrónico" tipo="email" valor={valores.correo} onCambio={cambiar('correo')} error={errores.correo} />
+      <CampoFormulario id="usr-telefono" etiqueta="Teléfono (opcional)" valor={valores.telefono} onCambio={cambiar('telefono')} error={errores.telefono} />
       <CampoFormulario
         id="usr-clave"
         etiqueta={editando ? 'Nueva clave (opcional)' : 'Clave'}
