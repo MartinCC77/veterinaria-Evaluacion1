@@ -28,6 +28,7 @@ import AdminCita from './pages/AdminCita'
 import AdminCriticos from './pages/AdminCriticos'
 import AdminReportes from './pages/AdminReportes'
 import AdminPerfil from './pages/AdminPerfil'
+import Perfil from './pages/Perfil'
 import AdminCategorias from './pages/AdminCategorias'
 import AdminUsuarios from './pages/AdminUsuarios'
 import AdminUsuarioForm from './pages/AdminUsuarioForm'
@@ -35,7 +36,8 @@ import AdminUsuarioHistorial from './pages/AdminUsuarioHistorial'
 import NoEncontrada from './pages/NoEncontrada'
 
 // Roles que pueden entrar a cada grupo de rutas
-const PERSONAL = ['administrador', 'recepcionista']
+const PERSONAL = ['administrador', 'recepcionista', 'veterinario']
+const GESTION_CITAS = ['administrador', 'recepcionista']
 const SOLO_ADMIN = ['administrador']
 
 // Atajo: exige sesión y, si se indican roles, que el usuario tenga uno de ellos
@@ -70,12 +72,13 @@ export default function App() {
                   <Route path="/solicitar-cita/:servicioId?" element={protegida(<SolicitarCita />)} />
                   <Route path="/cita-confirmada/:id" element={protegida(<CitaConfirmada />)} />
                   <Route path="/mis-citas" element={protegida(<MisCitas />)} />
+                  <Route path="/perfil" element={protegida(<Perfil />)} />
 
                   {/* Panel: administrador y recepcionista */}
                   <Route path="/admin" element={protegida(<AdminDashboard />, PERSONAL)} />
-                  <Route path="/admin/citas" element={protegida(<AdminCitas />, PERSONAL)} />
-                  <Route path="/admin/citas/:id" element={protegida(<AdminCita />, PERSONAL)} />
-                  <Route path="/admin/criticos" element={protegida(<AdminCriticos />, PERSONAL)} />
+                  <Route path="/admin/citas" element={protegida(<AdminCitas />, GESTION_CITAS)} />
+                  <Route path="/admin/citas/:id" element={protegida(<AdminCita />, GESTION_CITAS)} />
+                  <Route path="/admin/criticos" element={protegida(<AdminCriticos />, GESTION_CITAS)} />
                   <Route path="/admin/reportes" element={protegida(<AdminReportes />, PERSONAL)} />
                   <Route path="/admin/perfil" element={protegida(<AdminPerfil />, PERSONAL)} />
 
