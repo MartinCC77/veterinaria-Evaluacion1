@@ -1,3 +1,4 @@
+import { useNavigate } from 'react-router-dom'
 import LayoutPrincipal from '../components/templates/LayoutPrincipal'
 import TablaCitas from '../components/organisms/TablaCitas'
 import { useCitas } from '../context/CitasContext'
@@ -6,6 +7,7 @@ import { useTituloPagina } from '../hooks/useTituloPagina'
 import { citasDelUsuario } from '../utils/filtros'
 
 export default function MisCitas() {
+  const navigate = useNavigate()
   const { citas, cargando } = useCitas()
   const { usuario } = useAuth()
   useTituloPagina('Mis citas')
@@ -16,7 +18,11 @@ export default function MisCitas() {
   return (
     <LayoutPrincipal>
       <h1 className="h2 text-primary mb-3">Mis citas</h1>
-      {cargando ? <p role="status">Cargando tus citas...</p> : <TablaCitas citas={mias} />}
+      {cargando ? (
+        <p role="status">Cargando tus citas...</p>
+      ) : (
+        <TablaCitas citas={mias} onVerComprobante={(c) => navigate(`/comprobante/${c.id}`)} />
+      )}
     </LayoutPrincipal>
   )
 }

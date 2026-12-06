@@ -39,7 +39,7 @@ export default function CitaConfirmada() {
     <LayoutPrincipal>
       <div className="alert alert-success" role="alert">
         <h1 className="h4">¡Solicitud enviada con éxito!</h1>
-        <p className="mb-0">Tu solicitud N° {cita.id} quedó registrada. La recepción la confirmará o te propondrá otro horario.</p>
+        <p className="mb-0">Tu solicitud {cita.codigo ?? `N° ${cita.id}`} quedó registrada. La recepción la confirmará o te propondrá otro horario.</p>
       </div>
 
       <div className="card card-body mb-3">
@@ -52,7 +52,12 @@ export default function CitaConfirmada() {
         <p className="mb-0"><strong>Precio estimado:</strong> {formatearPrecio(cita.precioFinal)}</p>
       </div>
 
-      <Boton onClick={() => navigate('/mis-citas')}>Ver mis citas</Boton>
+      <div className="d-flex flex-wrap gap-2">
+        <Boton onClick={() => navigate(`/comprobante/${cita.id}`)}>Ver comprobante</Boton>
+        <Boton variante="outline-primary" onClick={() => navigate('/mis-citas')}>
+          Ver mis citas
+        </Boton>
+      </div>
     </LayoutPrincipal>
   )
 }

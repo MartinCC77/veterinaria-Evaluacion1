@@ -56,6 +56,16 @@ export default function Inicio() {
             src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d13233.918451996542!2d-70.7791829!3d-34.1635005!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x9663436c5fb23e41%3A0x11c6602627eab35!2sClinica%20Veterinaria%20Preventy%20Vet!5e0!3m2!1ses!2scl!4v1710000000000!5m2!1ses!2scl"
           />
         </div>
+        <p className="mt-2">
+          Ubicación de referencia en Rancagua, Región de O'Higgins.{' '}
+          <a
+            href="https://www.google.com/maps/dir/?api=1&destination=Clinica+Veterinaria+Preventy+Vet+Rancagua"
+            target="_blank"
+            rel="noreferrer"
+          >
+            Cómo llegar
+          </a>
+        </p>
       </section>
     </LayoutPrincipal>
   )

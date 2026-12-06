@@ -4,6 +4,7 @@ import { UsuariosProvider } from './context/UsuariosContext'
 import { CategoriasProvider } from './context/CategoriasContext'
 import { ServiciosProvider } from './context/ServiciosContext'
 import { CitasProvider } from './context/CitasContext'
+import { MascotasProvider } from './context/MascotasContext'
 import RutaProtegida from './components/templates/RutaProtegida'
 import Inicio from './pages/Inicio'
 import Servicios from './pages/Servicios'
@@ -18,6 +19,8 @@ import Contacto from './pages/Contacto'
 import SolicitarCita from './pages/SolicitarCita'
 import CitaConfirmada from './pages/CitaConfirmada'
 import MisCitas from './pages/MisCitas'
+import MisMascotas from './pages/MisMascotas'
+import Comprobante from './pages/Comprobante'
 import Login from './pages/Login'
 import Registro from './pages/Registro'
 import AdminDashboard from './pages/AdminDashboard'
@@ -52,6 +55,7 @@ export default function App() {
         <UsuariosProvider>
           <CategoriasProvider>
             <ServiciosProvider>
+              <MascotasProvider>
               <CitasProvider>
                 <Routes>
                   {/* Rutas públicas */}
@@ -72,6 +76,8 @@ export default function App() {
                   <Route path="/solicitar-cita/:servicioId?" element={protegida(<SolicitarCita />)} />
                   <Route path="/cita-confirmada/:id" element={protegida(<CitaConfirmada />)} />
                   <Route path="/mis-citas" element={protegida(<MisCitas />)} />
+                  <Route path="/mis-mascotas" element={protegida(<MisMascotas />, ['dueno'])} />
+                  <Route path="/comprobante/:id" element={protegida(<Comprobante />)} />
                   <Route path="/perfil" element={protegida(<Perfil />)} />
 
                   {/* Panel: administrador y recepcionista */}
@@ -96,6 +102,7 @@ export default function App() {
                   <Route path="*" element={<NoEncontrada />} />
                 </Routes>
               </CitasProvider>
+              </MascotasProvider>
             </ServiciosProvider>
           </CategoriasProvider>
         </UsuariosProvider>

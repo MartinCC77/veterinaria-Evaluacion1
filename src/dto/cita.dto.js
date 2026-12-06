@@ -1,9 +1,8 @@
 // Solicitud de cita: solo viajan los datos que el servidor necesita.
-// El dueño lo toma el servidor desde el token y el precio lo calcula él mismo.
+// El dueño sale de la mascota y el precio lo calcula el servidor.
 export function citaRequestDto(formulario) {
   return {
-    mascota: formulario.mascota,
-    especie: formulario.especie,
+    mascotaId: Number(formulario.mascotaId),
     servicioId: Number(formulario.servicioId),
     fecha: formulario.fecha,
     hora: formulario.hora,
