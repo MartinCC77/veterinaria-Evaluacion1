@@ -16,10 +16,13 @@ const SEXOS = [
   { valor: 'hembra', etiqueta: 'Hembra' },
 ]
 
-// mascota: si viene, el formulario edita esa mascota; si no, registra una nueva
-export default function FormularioMascota({ mascota = null, onEnviar, onCancelar, errorGeneral = '', hoy = fechaHoy() }) {
+// mascota: si viene, el formulario edita esa mascota; si no, registra una nueva.
+// duenos: solo el personal lo entrega (lista de clientes) y entonces debe elegir de quién es la mascota.
+export default function FormularioMascota({ mascota = null, duenos = null, onEnviar, onCancelar, errorGeneral = '', hoy = fechaHoy() }) {
   const editando = mascota !== null
+  const pideDueno = duenos !== null && !editando
   const [valores, setValores] = useState({
+    duenoId: '',
     nombre: mascota?.nombre ?? '',
     especie: mascota?.especie ?? '',
     raza: mascota?.raza ?? '',
@@ -34,6 +37,7 @@ export default function FormularioMascota({ mascota = null, onEnviar, onCancelar
   function manejarEnvio(evento) {
     evento.preventDefault()
     const nuevosErrores = {
+      duenoId: pideDueno ? validarSeleccion(valores.duenoId, 'el dueño') : '',
       nombre: validarMascota(valores.nombre),
       especie: validarSeleccion(valores.especie, 'la especie'),
       fechaNacimiento: valores.fechaNacimiento > hoy ? 'La fecha de nacimiento no puede ser futura.' : '',
@@ -45,6 +49,7 @@ export default function FormularioMascota({ mascota = null, onEnviar, onCancelar
     }
 
     onEnviar({
+      ...(pideDueno ? { duenoId: valores.duenoId } : {}),
       nombre: valores.nombre.trim(),
       especie: valores.especie,
       raza: valores.raza.trim(),
@@ -61,6 +66,17 @@ export default function FormularioMascota({ mascota = null, onEnviar, onCancelar
         <div className="alert alert-danger" role="alert">
           {errorGeneral}
         </div>
+      )}
+      {pideDueno && (
+        <CampoFormulario
+          id="masc-dueno"
+          etiqueta="Dueño"
+          tipo="select"
+          valor={valores.duenoId}
+          onCambio={cambiar('duenoId')}
+          error={errores.duenoId}
+          opciones={duenos.map((d) => ({ valor: String(d.id), etiqueta: `${d.nombre} (${d.correo})` }))}
+        />
       )}
       <div className="row">
         <div className="col-md-6">

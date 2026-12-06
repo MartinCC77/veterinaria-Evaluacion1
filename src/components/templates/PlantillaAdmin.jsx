@@ -9,6 +9,8 @@ import { esPersonal, esAdministrador } from '../../utils/permisos'
 const ENLACES_ADMIN = [
   { ruta: '/admin', texto: 'Dashboard' },
   { ruta: '/admin/citas', texto: 'Solicitudes de cita', roles: ['administrador', 'recepcionista'] },
+  { ruta: '/admin/pacientes', texto: 'Pacientes' },
+  { ruta: '/admin/avisos', texto: 'Avisos de vacunas' },
   { ruta: '/admin/criticos', texto: 'Servicios críticos', roles: ['administrador', 'recepcionista'] },
   { ruta: '/admin/servicios', texto: 'Servicios', roles: ['administrador'] },
   { ruta: '/admin/categorias', texto: 'Categorías', roles: ['administrador'] },
