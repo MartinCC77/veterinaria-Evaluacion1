@@ -6,8 +6,8 @@ export default function TablaCategoriasAdmin({ categorias, onRenombrar }) {
   const [editando, setEditando] = useState(null)
   const [error, setError] = useState('')
 
-  function guardar(nombreActual, nombreNuevo) {
-    const resultado = onRenombrar(nombreActual, nombreNuevo)
+  async function guardar(nombreActual, nombreNuevo) {
+    const resultado = await onRenombrar(nombreActual, nombreNuevo)
     if (resultado.ok) {
       setEditando(null)
       setError('')

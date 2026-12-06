@@ -47,6 +47,9 @@ export function AuthProvider({ children }) {
   async function actualizarPerfil(cambios) {
     try {
       const dto = { nombre: cambios.nombre, correo: usuario.correo }
+      if (cambios.telefono !== undefined) {
+        dto.telefono = cambios.telefono
+      }
       if (cambios.clave) {
         dto.contrasena = cambios.clave
       }

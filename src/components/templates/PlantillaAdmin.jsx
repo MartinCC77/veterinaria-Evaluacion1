@@ -5,18 +5,20 @@ import Boton from '../atoms/Boton'
 import { useAuth } from '../../context/AuthContext'
 import { esPersonal, esAdministrador } from '../../utils/permisos'
 
+// Cada enlace del menú lateral indica qué roles lo ven (sin "roles": todo el personal)
 const ENLACES_ADMIN = [
   { ruta: '/admin', texto: 'Dashboard' },
-  { ruta: '/admin/citas', texto: 'Solicitudes de cita' },
-  { ruta: '/admin/criticos', texto: 'Servicios críticos' },
-  { ruta: '/admin/servicios', texto: 'Servicios', soloAdmin: true },
-  { ruta: '/admin/categorias', texto: 'Categorías', soloAdmin: true },
-  { ruta: '/admin/usuarios', texto: 'Usuarios', soloAdmin: true },
+  { ruta: '/admin/citas', texto: 'Solicitudes de cita', roles: ['administrador', 'recepcionista'] },
+  { ruta: '/admin/criticos', texto: 'Servicios críticos', roles: ['administrador', 'recepcionista'] },
+  { ruta: '/admin/servicios', texto: 'Servicios', roles: ['administrador'] },
+  { ruta: '/admin/categorias', texto: 'Categorías', roles: ['administrador'] },
+  { ruta: '/admin/usuarios', texto: 'Usuarios', roles: ['administrador'] },
   { ruta: '/admin/reportes', texto: 'Reportes' },
   { ruta: '/admin/perfil', texto: 'Perfil' },
 ]
 
-export default function PlantillaAdmin({ children, soloAdministrador = false }) {
+// roles: lista de roles que pueden ver la página (si no se indica, todo el personal)
+export default function PlantillaAdmin({ children, soloAdministrador = false, roles = null }) {
   const navigate = useNavigate()
   const ubicacion = useLocation()
   const { usuario } = useAuth()
@@ -33,7 +35,6 @@ export default function PlantillaAdmin({ children, soloAdministrador = false }) 
     )
   }
 
-
   if (soloAdministrador && !esAdministrador(usuario)) {
     return (
       <LayoutPrincipal>
@@ -46,7 +47,19 @@ export default function PlantillaAdmin({ children, soloAdministrador = false }) 
     )
   }
 
-  const enlaces = ENLACES_ADMIN.filter((e) => !e.soloAdmin || esAdministrador(usuario))
+  if (roles !== null && !roles.includes(usuario.rol)) {
+    return (
+      <LayoutPrincipal>
+        <div className="alert alert-warning" role="alert">
+          <h1 className="h4">Acceso restringido</h1>
+          <p className="mb-0">Esta sección no está disponible para tu perfil.</p>
+        </div>
+        <Boton onClick={() => navigate('/admin')}>Volver al dashboard</Boton>
+      </LayoutPrincipal>
+    )
+  }
+
+  const enlaces = ENLACES_ADMIN.filter((e) => !e.roles || e.roles.includes(usuario.rol))
 
   return (
     <LayoutPrincipal>

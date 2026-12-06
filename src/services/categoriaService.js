@@ -1,44 +1,23 @@
-import categoriasIniciales from '../data/categorias.json'
+import { api } from './api'
 
-const CLAVE = 'categorias'
+// Una función por operación de la API. Ver las categorías es público; modificarlas exige ser administrador
 
-function leer() {
-  const guardado = localStorage.getItem(CLAVE)
-  if (guardado === null) {
-    localStorage.setItem(CLAVE, JSON.stringify(categoriasIniciales))
-    return [...categoriasIniciales]
-  }
-  return JSON.parse(guardado)
+export async function listarCategorias() {
+  const respuesta = await api.get('/categorias')
+  return respuesta.data
 }
 
-function guardar(lista) {
-  localStorage.setItem(CLAVE, JSON.stringify(lista))
+export async function crearCategoria(dto) {
+  const respuesta = await api.post('/categorias', dto)
+  return respuesta.data
 }
 
-function existe(lista, nombre) {
-  const buscado = nombre.trim().toLowerCase()
-  return lista.some((c) => c.toLowerCase() === buscado)
+export async function actualizarCategoria(id, dto) {
+  const respuesta = await api.put(`/categorias/${id}`, dto)
+  return respuesta.data
 }
 
-export function listarCategorias() {
-  return leer()
-}
-
-export function crearCategoria(nombre) {
-  const lista = leer()
-  if (existe(lista, nombre)) {
-    throw new Error('Ya existe una categoría con ese nombre')
-  }
-  guardar([...lista, nombre.trim()])
-  return nombre.trim()
-}
-
-export function renombrarCategoria(nombreActual, nombreNuevo) {
-  const lista = leer()
-  const otras = lista.filter((c) => c !== nombreActual)
-  if (existe(otras, nombreNuevo)) {
-    throw new Error('Ya existe una categoría con ese nombre')
-  }
-  guardar(lista.map((c) => (c === nombreActual ? nombreNuevo.trim() : c)))
-  return nombreNuevo.trim()
+// La API responde 204 sin cuerpo, o 409 si la categoría tiene servicios
+export async function eliminarCategoria(id) {
+  await api.delete(`/categorias/${id}`)
 }

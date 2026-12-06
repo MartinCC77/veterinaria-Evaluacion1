@@ -26,3 +26,9 @@ export async function actualizarUsuario(id, dto) {
 export async function eliminarUsuario(id) {
   await api.delete(`/usuarios/${id}`)
 }
+
+// Activa o desactiva una cuenta (solo el administrador). Una cuenta desactivada no puede entrar
+export async function cambiarEstadoUsuario(id, activo) {
+  const respuesta = await api.patch(`/usuarios/${id}/estado`, { activo })
+  return respuesta.data
+}

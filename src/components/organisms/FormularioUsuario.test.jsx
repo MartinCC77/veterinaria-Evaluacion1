@@ -29,6 +29,7 @@ describe('FormularioUsuario', () => {
     expect(onEnviar).toHaveBeenCalledWith({
       nombre: 'Ana Soto',
       correo: 'ana@correo.cl',
+      telefono: '',
       rol: 'recepcionista',
       clave: 'secreta1',
     })
@@ -43,7 +44,7 @@ describe('FormularioUsuario', () => {
 
     await userEvent.click(screen.getByRole('button', { name: /guardar cambios/i }))
 
-    expect(onEnviar).toHaveBeenCalledWith({ nombre: 'Juan Pérez', correo: 'juan@correo.cl', rol: 'dueno' })
+    expect(onEnviar).toHaveBeenCalledWith({ nombre: 'Juan Pérez', correo: 'juan@correo.cl', telefono: '', rol: 'dueno' })
   })
 
   it('al editar, rechaza una clave nueva demasiado corta', async () => {
