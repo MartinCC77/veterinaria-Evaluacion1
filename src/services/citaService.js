@@ -33,3 +33,9 @@ export async function cancelarCita(id) {
   const respuesta = await api.patch(`/citas/${id}/cancelar`)
   return respuesta.data
 }
+
+// Comprobante de la cita: código, datos, desglose del precio e historial de estados
+export async function obtenerComprobante(id) {
+  const respuesta = await api.get(`/citas/${id}/comprobante`)
+  return respuesta.data
+}

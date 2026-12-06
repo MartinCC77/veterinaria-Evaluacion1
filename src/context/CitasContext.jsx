@@ -60,8 +60,17 @@ export function CitasProvider({ children }) {
     return ejecutar(() => citaService.cancelarCita(id))
   }
 
+  // El comprobante no se guarda en el estado: se consulta cada vez que se necesita
+  async function comprobante(id) {
+    try {
+      return { ok: true, datos: await citaService.obtenerComprobante(id) }
+    } catch (e) {
+      return { ok: false, error: obtenerMensajeError(e) }
+    }
+  }
+
   return (
-    <CitasContext.Provider value={{ citas, cargando, recargar, crear, confirmar, reagendar, cancelar }}>
+    <CitasContext.Provider value={{ citas, cargando, recargar, crear, confirmar, reagendar, cancelar, comprobante }}>
       {children}
     </CitasContext.Provider>
   )
