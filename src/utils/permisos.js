@@ -15,6 +15,11 @@ export function gestionaCitas(usuario) {
   return usuario?.rol === 'administrador' || usuario?.rol === 'recepcionista'
 }
 
+// Crear y editar las fichas de los pacientes (datos de la mascota y su dueño, sin lo clínico)
+export function gestionaFichas(usuario) {
+  return usuario?.rol === 'administrador' || usuario?.rol === 'recepcionista'
+}
+
 // Ver y registrar información clínica
 export function esClinico(usuario) {
   return usuario?.rol === 'administrador' || usuario?.rol === 'veterinario'
