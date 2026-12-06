@@ -51,7 +51,7 @@ export default function AdminCitas() {
           onConfirmar={(c) => ejecutar(() => confirmar(c.id))}
           onReagendar={(c, horario) => ejecutar(() => reagendar(c.id, horario))}
           onCancelar={(c) => ejecutar(() => cancelar(c.id))}
-          onVerComprobante={(c) => navigate(`/admin/citas/${c.id}`)}
+          onVerComprobante={(c) => navigate(`/comprobante/${c.id}`)}
         />
       )}
     </PlantillaAdmin>

@@ -13,19 +13,23 @@ const ENLACES = [
   { ruta: '/nosotros', texto: 'Nosotros' },
   { ruta: '/contacto', texto: 'Contacto' },
   { ruta: '/solicitar-cita', texto: 'Solicitar cita' },
+  { ruta: '/mis-mascotas', texto: 'Mis mascotas' },
   { ruta: '/mis-citas', texto: 'Mis citas' },
   { ruta: '/perfil', texto: 'Mi perfil' },
 ]
 
 // Estos enlaces solo se muestran con la sesión iniciada
-const SOLO_CON_SESION = ['/mis-citas', '/perfil']
+const SOLO_CON_SESION = ['/mis-mascotas', '/mis-citas', '/perfil']
 
 export default function LayoutPrincipal({ children }) {
   const navigate = useNavigate()
   const ubicacion = useLocation()
   const { usuario, cerrarSesion } = useAuth()
 
-  const visibles = usuario ? ENLACES : ENLACES.filter((e) => !SOLO_CON_SESION.includes(e.ruta))
+  // "Mis mascotas" es solo para los dueños; el personal ve las mascotas desde el panel
+  const visibles = ENLACES.filter((e) =>
+    usuario ? e.ruta !== '/mis-mascotas' || usuario.rol === 'dueno' : !SOLO_CON_SESION.includes(e.ruta),
+  )
   const enlaces = esPersonal(usuario) ? [...visibles, { ruta: '/admin', texto: 'Panel' }] : visibles
 
   function salir() {
