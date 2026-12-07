@@ -6,7 +6,7 @@ import ResumenReporte from '../components/organisms/ResumenReporte'
 import { useReportes } from '../context/ReportesContext'
 import { useTituloPagina } from '../hooks/useTituloPagina'
 import { fechaHoy } from '../utils/filtros'
-import { periodoReciente } from '../utils/periodos'
+import { periodoAlrededor } from '../utils/periodos'
 
 export default function AdminReportes() {
   const { cargarResumen } = useReportes()
@@ -27,8 +27,8 @@ export default function AdminReportes() {
     setCargando(false)
   }
 
-  // Al entrar se muestran los últimos 30 días
-  const inicial = periodoReciente(fechaHoy(), 30)
+  // Al entrar se muestra un mes hacia atrás y un mes hacia adelante (incluye las citas que vienen)
+  const inicial = periodoAlrededor(fechaHoy())
   useEffect(() => {
     consultar(inicial.desde, inicial.hasta)
   }, [])

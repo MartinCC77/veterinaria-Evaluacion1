@@ -2,7 +2,7 @@ import { useState } from 'react'
 import CampoFormulario from '../molecules/CampoFormulario'
 import Boton from '../atoms/Boton'
 import { fechaHoy } from '../../utils/filtros'
-import { periodoReciente, validarPeriodo } from '../../utils/periodos'
+import { periodoReciente, periodoProximo, validarPeriodo } from '../../utils/periodos'
 
 // Elige el período de un reporte. "onConsultar(desde, hasta)" se llama solo si el período es válido.
 export default function SelectorPeriodo({ inicial, onConsultar, hoy = fechaHoy() }) {
@@ -18,8 +18,7 @@ export default function SelectorPeriodo({ inicial, onConsultar, hoy = fechaHoy()
     }
   }
 
-  function atajo(dias) {
-    const periodo = periodoReciente(hoy, dias)
+  function atajo(periodo) {
     setDesde(periodo.desde)
     setHasta(periodo.hasta)
     consultar(periodo.desde, periodo.hasta)
@@ -49,13 +48,16 @@ export default function SelectorPeriodo({ inicial, onConsultar, hoy = fechaHoy()
         </div>
       )}
       <div className="d-flex flex-wrap gap-2">
-        <Boton variante="outline-secondary" onClick={() => atajo(7)}>
+        <Boton variante="outline-secondary" onClick={() => atajo(periodoReciente(hoy, 7))}>
           Últimos 7 días
         </Boton>
-        <Boton variante="outline-secondary" onClick={() => atajo(30)}>
+        <Boton variante="outline-secondary" onClick={() => atajo(periodoReciente(hoy, 30))}>
           Últimos 30 días
         </Boton>
-        <Boton variante="outline-secondary" onClick={() => atajo(90)}>
+        <Boton variante="outline-secondary" onClick={() => atajo(periodoProximo(hoy, 30))}>
+          Próximos 30 días
+        </Boton>
+        <Boton variante="outline-secondary" onClick={() => atajo(periodoReciente(hoy, 90))}>
           Últimos 90 días
         </Boton>
       </div>

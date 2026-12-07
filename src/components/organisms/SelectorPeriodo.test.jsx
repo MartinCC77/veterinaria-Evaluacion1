@@ -35,6 +35,15 @@ describe('SelectorPeriodo', () => {
     expect(onConsultar).not.toHaveBeenCalled()
   })
 
+  it('el atajo "Próximos 30 días" consulta desde hoy hacia adelante', async () => {
+    const onConsultar = vi.fn()
+    render(<SelectorPeriodo inicial={inicial} onConsultar={onConsultar} hoy="2026-12-06" />)
+
+    await userEvent.click(screen.getByRole('button', { name: 'Próximos 30 días' }))
+
+    expect(onConsultar).toHaveBeenCalledWith('2026-12-06', '2027-01-05')
+  })
+
   it('el atajo de 7 días consulta de inmediato', async () => {
     const onConsultar = vi.fn()
     render(<SelectorPeriodo inicial={inicial} onConsultar={onConsultar} hoy="2026-12-06" />)

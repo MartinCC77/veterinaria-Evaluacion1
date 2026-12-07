@@ -4,6 +4,11 @@ import userEvent from '@testing-library/user-event'
 import Footer from './Footer'
 
 describe('Footer', () => {
+  it('muestra el símbolo de derechos y el año', () => {
+    render(<Footer onNavegar={() => {}} />)
+    expect(screen.getByText(/© 2026 Veterinaria San Marcos/)).toBeInTheDocument()
+  })
+
   it('muestra la ubicación de la clínica', () => {
     render(<Footer onNavegar={() => {}} />)
     expect(screen.getByText(/Rancagua/)).toBeInTheDocument()

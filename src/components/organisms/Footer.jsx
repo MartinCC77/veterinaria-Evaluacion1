@@ -16,7 +16,7 @@ export default function Footer({ onNavegar }) {
           <Icono nombre="telefono" /> Atención telefónica: +56 9 xxxx xxxx
         </p>
         <p className="mb-0 small">
-           2026 Veterinaria San Marcos ·{' '}
+           © 2026 Veterinaria San Marcos ·{' '}
           <a href="/" className="link-light" onClick={irAInicio}>
             Volver al inicio
           </a>
