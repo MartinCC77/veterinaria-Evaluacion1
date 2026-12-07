@@ -24,6 +24,11 @@ describe('ResumenReporte', () => {
     expect(screen.getByText(/2 pendientes · 5 confirmadas/)).toBeInTheDocument()
   })
 
+  it('explica por qué fecha se cuenta cada cifra', () => {
+    render(<ResumenReporte resumen={resumen} />)
+    expect(screen.getByText(/se cuentan por la fecha de la cita/i)).toBeInTheDocument()
+  })
+
   it('muestra los desgloses por servicio, veterinario, especie y día', () => {
     render(<ResumenReporte resumen={resumen} />)
 

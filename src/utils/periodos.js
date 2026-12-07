@@ -21,6 +21,17 @@ export function periodoReciente(hoy, dias = 30) {
   return { desde: sumarDias(hoy, -dias), hasta: hoy }
 }
 
+// Desde hoy hasta dentro de "dias" días (para ver las citas que vienen)
+export function periodoProximo(hoy, dias = 30) {
+  return { desde: hoy, hasta: sumarDias(hoy, dias) }
+}
+
+// Un período que mira hacia atrás y hacia adelante. Las solicitudes de cita se cuentan por la fecha
+// de la cita, así que el período por defecto incluye también las citas que aún no ocurren.
+export function periodoAlrededor(hoy, atras = 30, adelante = 30) {
+  return { desde: sumarDias(hoy, -atras), hasta: sumarDias(hoy, adelante) }
+}
+
 // Mismas reglas que la API: ambas fechas, en orden y con un máximo de un año
 export function validarPeriodo(desde, hasta) {
   if (desde === '' || hasta === '') {

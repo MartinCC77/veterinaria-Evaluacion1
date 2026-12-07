@@ -39,8 +39,12 @@ export default function ResumenReporte({ resumen }) {
 
   return (
     <div>
-      <p className="text-muted">
+      <p className="text-muted mb-1">
         Período: del {resumen.desde} al {resumen.hasta}
+      </p>
+      <p className="text-muted small">
+        Las solicitudes se cuentan por la fecha de la cita; las atenciones y los pacientes nuevos, por el día en que se
+        registraron.
       </p>
 
       <div className="row row-cols-2 row-cols-xl-3 g-3 mb-4">

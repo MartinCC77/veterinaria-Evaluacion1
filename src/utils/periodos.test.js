@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { sumarDias, periodoReciente, validarPeriodo } from './periodos'
+import { sumarDias, periodoReciente, periodoProximo, periodoAlrededor, validarPeriodo } from './periodos'
 
 describe('sumarDias', () => {
   it('resta días cruzando el cambio de mes y de año', () => {
@@ -19,6 +19,24 @@ describe('periodoReciente', () => {
 
   it('acepta otra cantidad de días', () => {
     expect(periodoReciente('2026-12-06', 7)).toEqual({ desde: '2026-11-29', hasta: '2026-12-06' })
+  })
+})
+
+describe('periodoProximo', () => {
+  it('va desde hoy hasta dentro de 30 días por defecto', () => {
+    expect(periodoProximo('2026-12-07')).toEqual({ desde: '2026-12-07', hasta: '2027-01-06' })
+  })
+})
+
+describe('periodoAlrededor', () => {
+  it('mira un mes hacia atrás y un mes hacia adelante por defecto', () => {
+    expect(periodoAlrededor('2026-12-07')).toEqual({ desde: '2026-11-07', hasta: '2027-01-06' })
+  })
+
+  it('acepta otra cantidad de días y siempre es un período válido para la API', () => {
+    const p = periodoAlrededor('2026-12-07', 180, 90)
+    expect(p).toEqual({ desde: '2026-06-10', hasta: '2027-03-07' })
+    expect(validarPeriodo(p.desde, p.hasta)).toBe('')
   })
 })
 

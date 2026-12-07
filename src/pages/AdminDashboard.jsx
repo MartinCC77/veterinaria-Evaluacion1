@@ -13,7 +13,7 @@ import { useAuth } from '../context/AuthContext'
 import { useTituloPagina } from '../hooks/useTituloPagina'
 import { contarCitasPorEstado } from '../utils/reportes'
 import { obtenerOfertas, fechaHoy } from '../utils/filtros'
-import { periodoReciente } from '../utils/periodos'
+import { periodoAlrededor } from '../utils/periodos'
 import { formatearPrecio } from '../utils/precios'
 import { esAdministrador, esClinico, gestionaCitas } from '../utils/permisos'
 
@@ -29,10 +29,10 @@ export default function AdminDashboard() {
   const [resumen, setResumen] = useState(null)
   useTituloPagina('Dashboard')
 
-  // Cifras de los últimos 30 días, calculadas por la API
+  // Cifras de un mes hacia atrás y un mes hacia adelante, calculadas por la API
   useEffect(() => {
     async function cargar() {
-      const periodo = periodoReciente(fechaHoy(), 30)
+      const periodo = periodoAlrededor(fechaHoy())
       const resultado = await cargarResumen(periodo.desde, periodo.hasta)
       setResumen(resultado.ok ? resultado.datos : null)
     }
@@ -61,7 +61,7 @@ export default function AdminDashboard() {
           <TarjetaResumen
             titulo="Pacientes registrados"
             valor={mascotas.length}
-            detalle={resumen ? `${resumen.pacientesNuevos.total} nuevos en los últimos 30 días` : ''}
+            detalle={resumen ? `${resumen.pacientesNuevos.total} nuevos en el período` : ''}
             onVer={() => navigate('/admin/pacientes')}
             textoBoton="Ver pacientes"
           />
@@ -78,9 +78,9 @@ export default function AdminDashboard() {
         {esClinico(usuario) && (
           <div className="col">
             <TarjetaResumen
-              titulo="Atenciones (30 días)"
+              titulo="Atenciones clínicas"
               valor={resumen ? resumen.atenciones.total : '-'}
-              detalle={resumen ? `${resumen.vacunasAplicadas} vacunas aplicadas` : ''}
+              detalle={resumen ? `${resumen.vacunasAplicadas} vacunas aplicadas · del ${resumen.desde} al ${resumen.hasta}` : ''}
               onVer={() => navigate('/admin/pacientes')}
               textoBoton="Registrar atención"
             />
@@ -89,9 +89,9 @@ export default function AdminDashboard() {
         {gestionaCitas(usuario) && (
           <div className="col">
             <TarjetaResumen
-              titulo="Ingresos confirmados (30 días)"
+              titulo="Ingresos confirmados"
               valor={resumen ? formatearPrecio(resumen.citas.ingresosConfirmados) : '-'}
-              detalle={resumen ? `${resumen.citas.confirmadas} citas confirmadas` : ''}
+              detalle={resumen ? `${resumen.citas.confirmadas} citas confirmadas · del ${resumen.desde} al ${resumen.hasta}` : ''}
               onVer={() => navigate('/admin/reportes')}
               textoBoton="Ver reportes"
             />
