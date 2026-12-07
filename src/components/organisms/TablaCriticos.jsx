@@ -1,6 +1,7 @@
+// Servicios críticos que entrega la API: { servicioId, servicio, categoria, citasPendientes }
 export default function TablaCriticos({ filas }) {
   if (filas.length === 0) {
-    return <p className="text-muted">No hay servicios para mostrar.</p>
+    return <p className="text-muted">No hay servicios críticos en este momento.</p>
   }
 
   return (
@@ -16,12 +17,12 @@ export default function TablaCriticos({ filas }) {
         </thead>
         <tbody>
           {filas.map((f) => (
-            <tr key={f.servicio.id}>
-              <td>{f.servicio.nombre}</td>
-              <td>{f.servicio.categoria}</td>
-              <td>{f.pendientes}</td>
+            <tr key={f.servicioId}>
+              <td>{f.servicio}</td>
+              <td>{f.categoria}</td>
+              <td>{f.citasPendientes}</td>
               <td>
-                {f.critico ? <span className="badge text-bg-danger">Crítico</span> : <span className="badge text-bg-success">Normal</span>}
+                <span className="badge text-bg-danger">Crítico</span>
               </td>
             </tr>
           ))}

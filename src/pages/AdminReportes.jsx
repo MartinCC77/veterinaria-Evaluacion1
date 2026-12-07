@@ -1,42 +1,50 @@
+// Página: AdminReportes (ruta "/admin/reportes"). Cifras de la clínica en un período, calculadas por la API.
+import { useEffect, useState } from 'react'
 import PlantillaAdmin from '../components/templates/PlantillaAdmin'
-import TarjetaResumen from '../components/molecules/TarjetaResumen'
-import TablaReporteServicios from '../components/organisms/TablaReporteServicios'
-import { useCitas } from '../context/CitasContext'
+import SelectorPeriodo from '../components/organisms/SelectorPeriodo'
+import ResumenReporte from '../components/organisms/ResumenReporte'
+import { useReportes } from '../context/ReportesContext'
 import { useTituloPagina } from '../hooks/useTituloPagina'
-import { contarCitasPorEstado, resumirCitasPorServicio, calcularIngresos } from '../utils/reportes'
-import { formatearPrecio } from '../utils/precios'
+import { fechaHoy } from '../utils/filtros'
+import { periodoReciente } from '../utils/periodos'
 
 export default function AdminReportes() {
-  const { citas } = useCitas()
+  const { cargarResumen } = useReportes()
+  const [resumen, setResumen] = useState(null)
+  const [error, setError] = useState('')
+  const [cargando, setCargando] = useState(true)
   useTituloPagina('Reportes')
 
-  const porEstado = contarCitasPorEstado(citas)
+  async function consultar(desde, hasta) {
+    setCargando(true)
+    const resultado = await cargarResumen(desde, hasta)
+    if (resultado.ok) {
+      setResumen(resultado.datos)
+      setError('')
+    } else {
+      setError(resultado.error)
+    }
+    setCargando(false)
+  }
+
+  // Al entrar se muestran los últimos 30 días
+  const inicial = periodoReciente(fechaHoy(), 30)
+  useEffect(() => {
+    consultar(inicial.desde, inicial.hasta)
+  }, [])
 
   return (
     <PlantillaAdmin>
       <h1 className="h2 text-primary mb-3">Reportes</h1>
+      <SelectorPeriodo inicial={inicial} onConsultar={consultar} />
 
-      <h2 className="h5">Solicitudes por estado</h2>
-      <div className="row row-cols-2 row-cols-xl-5 g-3 mb-4">
-        <div className="col">
-          <TarjetaResumen titulo="Pendientes" valor={porEstado.pendiente} />
+      {error !== '' && (
+        <div className="alert alert-danger" role="alert">
+          {error}
         </div>
-        <div className="col">
-          <TarjetaResumen titulo="Confirmadas" valor={porEstado.confirmada} />
-        </div>
-        <div className="col">
-          <TarjetaResumen titulo="Con nuevo horario" valor={porEstado.reagendada} />
-        </div>
-        <div className="col">
-          <TarjetaResumen titulo="Canceladas" valor={porEstado.cancelada} />
-        </div>
-        <div className="col">
-          <TarjetaResumen titulo="Ingresos confirmados" valor={formatearPrecio(calcularIngresos(citas))} />
-        </div>
-      </div>
-
-      <h2 className="h5">Por servicio</h2>
-      <TablaReporteServicios filas={resumirCitasPorServicio(citas)} />
+      )}
+      {cargando && <p role="status">Calculando el reporte...</p>}
+      {!cargando && resumen !== null && <ResumenReporte resumen={resumen} />}
     </PlantillaAdmin>
   )
 }

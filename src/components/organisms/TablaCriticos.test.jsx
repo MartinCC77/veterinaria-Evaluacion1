@@ -3,16 +3,17 @@ import { render, screen } from '@testing-library/react'
 import TablaCriticos from './TablaCriticos'
 
 const filas = [
-  { servicio: { id: 1, nombre: 'Vacunación', categoria: 'Prevención' }, pendientes: 3, critico: true },
-  { servicio: { id: 2, nombre: 'Consulta general', categoria: 'Consulta' }, pendientes: 0, critico: false },
+  { servicioId: 1, servicio: 'Vacunación', categoria: 'Prevención', citasPendientes: 3 },
+  { servicioId: 2, servicio: 'Consulta general', categoria: 'Consulta', citasPendientes: 2 },
 ]
 
 describe('TablaCriticos', () => {
-  it('marca como crítico el servicio que lo es y como normal el otro', () => {
+  it('lista cada servicio crítico con su categoría y marca la situación', () => {
     render(<TablaCriticos filas={filas} />)
 
-    expect(screen.getByText('Crítico')).toBeInTheDocument()
-    expect(screen.getByText('Normal')).toBeInTheDocument()
+    expect(screen.getByText('Vacunación')).toBeInTheDocument()
+    expect(screen.getByText('Consulta')).toBeInTheDocument()
+    expect(screen.getAllByText('Crítico')).toHaveLength(2)
   })
 
   it('muestra la cantidad de solicitudes pendientes', () => {
@@ -20,8 +21,8 @@ describe('TablaCriticos', () => {
     expect(screen.getByText('3')).toBeInTheDocument()
   })
 
-  it('muestra un aviso si no hay servicios', () => {
+  it('muestra un aviso si no hay servicios críticos', () => {
     render(<TablaCriticos filas={[]} />)
-    expect(screen.getByText('No hay servicios para mostrar.')).toBeInTheDocument()
+    expect(screen.getByText('No hay servicios críticos en este momento.')).toBeInTheDocument()
   })
 })
