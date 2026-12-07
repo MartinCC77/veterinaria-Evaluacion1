@@ -11,7 +11,10 @@ export default defineConfig({
     coverage: {
       provider: 'v8',
 
-      include: ['src/utils/**', 'src/services/**', 'src/components/**'],
+      // Lo que se mide: la lógica (utils, DTO, servicios, contextos, hooks) y los componentes.
+      // Las páginas no se miden: se prueban a mano en el navegador (capturas del manual).
+      include: ['src/utils/**', 'src/dto/**', 'src/services/**', 'src/context/**', 'src/hooks/**', 'src/components/**'],
+      exclude: ['src/**/*.test.*'],
     },
   },
 })
