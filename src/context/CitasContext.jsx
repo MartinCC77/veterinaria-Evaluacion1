@@ -69,8 +69,19 @@ export function CitasProvider({ children }) {
     }
   }
 
+  // Historial de un usuario: se consulta a la API (solo personal) y no se guarda en el estado
+  async function citasDeUsuario(usuarioId) {
+    try {
+      return { ok: true, datos: await citaService.listarCitasDeUsuario(usuarioId) }
+    } catch (e) {
+      return { ok: false, error: obtenerMensajeError(e) }
+    }
+  }
+
   return (
-    <CitasContext.Provider value={{ citas, cargando, recargar, crear, confirmar, reagendar, cancelar, comprobante }}>
+    <CitasContext.Provider
+      value={{ citas, cargando, recargar, crear, confirmar, reagendar, cancelar, comprobante, citasDeUsuario }}
+    >
       {children}
     </CitasContext.Provider>
   )

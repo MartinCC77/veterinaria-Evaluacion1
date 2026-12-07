@@ -6,6 +6,7 @@ import { ServiciosProvider } from './context/ServiciosContext'
 import { CitasProvider } from './context/CitasContext'
 import { MascotasProvider } from './context/MascotasContext'
 import { ClinicoProvider } from './context/ClinicoContext'
+import { ReportesProvider } from './context/ReportesContext'
 import RutaProtegida from './components/templates/RutaProtegida'
 import Inicio from './pages/Inicio'
 import Servicios from './pages/Servicios'
@@ -63,6 +64,7 @@ export default function App() {
               <MascotasProvider>
               <CitasProvider>
               <ClinicoProvider>
+              <ReportesProvider>
                 <Routes>
                   {/* Rutas públicas */}
                   <Route path="/" element={<Inicio />} />
@@ -111,6 +113,7 @@ export default function App() {
                   {/* "*" coincide con cualquier dirección que no calce con las demás */}
                   <Route path="*" element={<NoEncontrada />} />
                 </Routes>
+              </ReportesProvider>
               </ClinicoProvider>
               </CitasProvider>
               </MascotasProvider>

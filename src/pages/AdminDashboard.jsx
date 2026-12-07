@@ -1,52 +1,113 @@
-import { useEffect } from 'react'
+// Página: AdminDashboard (ruta "/admin"). Resumen con datos reales de la API; cada rol ve lo que le corresponde.
+import { useEffect, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import PlantillaAdmin from '../components/templates/PlantillaAdmin'
 import TarjetaResumen from '../components/molecules/TarjetaResumen'
 import { useServicios } from '../context/ServiciosContext'
 import { useCitas } from '../context/CitasContext'
 import { useUsuarios } from '../context/UsuariosContext'
+import { useMascotas } from '../context/MascotasContext'
+import { useClinico } from '../context/ClinicoContext'
+import { useReportes } from '../context/ReportesContext'
 import { useAuth } from '../context/AuthContext'
 import { useTituloPagina } from '../hooks/useTituloPagina'
 import { contarCitasPorEstado } from '../utils/reportes'
-import { obtenerOfertas } from '../utils/filtros'
-import { esAdministrador } from '../utils/permisos'
+import { obtenerOfertas, fechaHoy } from '../utils/filtros'
+import { periodoReciente } from '../utils/periodos'
+import { formatearPrecio } from '../utils/precios'
+import { esAdministrador, esClinico, gestionaCitas } from '../utils/permisos'
 
 export default function AdminDashboard() {
   const navigate = useNavigate()
   const { servicios } = useServicios()
   const { citas } = useCitas()
-  const { usuarios, recargar } = useUsuarios()
+  const { usuarios } = useUsuarios()
+  const { mascotas } = useMascotas()
+  const { avisos } = useClinico()
+  const { cargarResumen } = useReportes()
   const { usuario } = useAuth()
+  const [resumen, setResumen] = useState(null)
   useTituloPagina('Dashboard')
 
+  // Cifras de los últimos 30 días, calculadas por la API
   useEffect(() => {
-    recargar()
+    async function cargar() {
+      const periodo = periodoReciente(fechaHoy(), 30)
+      const resultado = await cargarResumen(periodo.desde, periodo.hasta)
+      setResumen(resultado.ok ? resultado.datos : null)
+    }
+    cargar()
   }, [])
 
   const porEstado = contarCitasPorEstado(citas)
+  const vencidas = avisos.filter((a) => a.estado === 'vencida').length
 
   return (
     <PlantillaAdmin>
       <h1 className="h2 text-primary mb-3">Dashboard</h1>
       <div className="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+        {gestionaCitas(usuario) && (
+          <div className="col">
+            <TarjetaResumen
+              titulo="Solicitudes pendientes"
+              valor={porEstado.pendiente}
+              detalle={`${citas.length} solicitudes en total`}
+              onVer={() => navigate('/admin/citas')}
+              textoBoton="Gestionar solicitudes"
+            />
+          </div>
+        )}
         <div className="col">
           <TarjetaResumen
-            titulo="Solicitudes pendientes"
-            valor={porEstado.pendiente}
-            detalle={`${citas.length} solicitudes en total`}
-            onVer={() => navigate('/admin/citas')}
-            textoBoton="Gestionar solicitudes"
+            titulo="Pacientes registrados"
+            valor={mascotas.length}
+            detalle={resumen ? `${resumen.pacientesNuevos.total} nuevos en los últimos 30 días` : ''}
+            onVer={() => navigate('/admin/pacientes')}
+            textoBoton="Ver pacientes"
           />
         </div>
         <div className="col">
           <TarjetaResumen
-            titulo="Servicios del catálogo"
-            valor={servicios.length}
-            detalle={`${obtenerOfertas(servicios).length} en oferta`}
-            onVer={esAdministrador(usuario) ? () => navigate('/admin/servicios') : undefined}
-            textoBoton="Gestionar servicios"
+            titulo="Vacunas por vencer"
+            valor={avisos.length}
+            detalle={`${vencidas} ya vencidas`}
+            onVer={() => navigate('/admin/avisos')}
+            textoBoton="Ver avisos"
           />
         </div>
+        {esClinico(usuario) && (
+          <div className="col">
+            <TarjetaResumen
+              titulo="Atenciones (30 días)"
+              valor={resumen ? resumen.atenciones.total : '-'}
+              detalle={resumen ? `${resumen.vacunasAplicadas} vacunas aplicadas` : ''}
+              onVer={() => navigate('/admin/pacientes')}
+              textoBoton="Registrar atención"
+            />
+          </div>
+        )}
+        {gestionaCitas(usuario) && (
+          <div className="col">
+            <TarjetaResumen
+              titulo="Ingresos confirmados (30 días)"
+              valor={resumen ? formatearPrecio(resumen.citas.ingresosConfirmados) : '-'}
+              detalle={resumen ? `${resumen.citas.confirmadas} citas confirmadas` : ''}
+              onVer={() => navigate('/admin/reportes')}
+              textoBoton="Ver reportes"
+            />
+          </div>
+        )}
+        {esAdministrador(usuario) && (
+          <div className="col">
+            <TarjetaResumen
+              titulo="Servicios del catálogo"
+              valor={servicios.length}
+              detalle={`${obtenerOfertas(servicios).length} en oferta`}
+              onVer={() => navigate('/admin/servicios')}
+              textoBoton="Gestionar servicios"
+            />
+          </div>
+        )}
         {/* Solo el administrador puede ver la lista de usuarios */}
         {esAdministrador(usuario) && (
           <div className="col">

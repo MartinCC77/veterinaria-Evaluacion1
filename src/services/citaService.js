@@ -6,6 +6,12 @@ export async function listarCitas(estado) {
   return respuesta.data
 }
 
+// Solo personal: las citas de un usuario (GET /citas?usuarioId=)
+export async function listarCitasDeUsuario(usuarioId) {
+  const respuesta = await api.get('/citas', { params: { usuarioId } })
+  return respuesta.data
+}
+
 export async function obtenerCita(id) {
   const respuesta = await api.get(`/citas/${id}`)
   return respuesta.data
